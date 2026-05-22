@@ -1,0 +1,202 @@
+/* SubjectPage Styles */
+
+.subject-page { min-height: 100vh; }
+
+.subject-header {
+  padding: 28px 0 40px;
+}
+
+.subject-breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 24px;
+  font-size: 0.85rem;
+  color: rgba(255,255,255,0.7);
+}
+
+.subject-breadcrumb a {
+  color: rgba(255,255,255,0.7);
+  text-decoration: none;
+  transition: color var(--transition-fast);
+}
+
+.subject-breadcrumb a:hover { color: white; }
+
+.subject-header-content {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.subject-hero-icon {
+  font-size: 3.5rem;
+  background: rgba(255,255,255,0.2);
+  border-radius: var(--radius-xl);
+  width: 80px; height: 80px;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+  backdrop-filter: blur(10px);
+}
+
+.subject-hero-title {
+  font-size: 2.2rem;
+  font-weight: 800;
+  color: white;
+  margin-bottom: 8px;
+  letter-spacing: -0.02em;
+}
+
+.subject-hero-sub {
+  color: rgba(255,255,255,0.8);
+  font-size: 0.95rem;
+  margin-bottom: 12px;
+  line-height: 1.5;
+}
+
+.subject-hero-tags {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* ── Main ── */
+.subject-main { padding: 40px 0 80px; }
+.subject-section { margin-bottom: 56px; }
+
+/* ── Topics Grid ── */
+.topics-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.topic-card-link { text-decoration: none; color: inherit; }
+
+.topic-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 16px 20px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  cursor: pointer;
+  transition: all var(--transition-base);
+  animation: fadeInUp 0.4s ease both;
+}
+
+.topic-card:hover {
+  border-color: var(--border-active);
+  background: var(--bg-card-hover);
+  transform: translateX(4px);
+}
+
+.topic-num {
+  font-size: 0.75rem;
+  font-weight: 700;
+  font-family: var(--font-mono);
+  color: var(--text-muted);
+  width: 28px;
+  flex-shrink: 0;
+}
+
+.topic-info { flex: 1; }
+.topic-name { font-size: 0.9rem; font-weight: 600; }
+.topic-class { font-size: 0.75rem; color: var(--text-muted); margin-top: 2px; }
+
+.topic-questions {
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
+  font-weight: 600;
+  padding: 4px 8px;
+  background: var(--bg-glass);
+  border-radius: var(--radius-sm);
+}
+
+.topic-arrow {
+  width: 28px; height: 28px;
+  border-radius: var(--radius-full);
+  display: flex; align-items: center; justify-content: center;
+  color: white;
+  font-size: 0.8rem;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+/* ── NCERT Books ── */
+.ncert-books-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 16px;
+}
+
+.ncert-book-card {
+  padding: 20px;
+  position: relative;
+  text-align: center;
+}
+
+.ncert-class-badge {
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: white;
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 4px 14px;
+  border-radius: var(--radius-full);
+  white-space: nowrap;
+}
+
+.ncert-book-icon { font-size: 2rem; margin: 12px 0 10px; }
+.ncert-book-title { font-size: 0.95rem; font-weight: 700; margin-bottom: 4px; }
+.ncert-book-sub { font-size: 0.75rem; color: var(--text-muted); margin-bottom: 14px; }
+
+.ncert-chapters {
+  margin-bottom: 16px;
+  text-align: left;
+}
+
+.ncert-chapter {
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+  padding: 3px 0;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+
+.ncert-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+/* ── Quick Test Banner ── */
+.quick-test-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 28px 32px;
+  border-radius: var(--radius-xl);
+  gap: 20px;
+}
+
+.quick-test-banner h3 { font-size: 1.2rem; font-weight: 700; margin-bottom: 6px; }
+.quick-test-banner p { color: var(--text-secondary); font-size: 0.9rem; }
+
+/* ── Responsive ── */
+@media (max-width: 1200px) {
+  .ncert-books-grid { grid-template-columns: repeat(3, 1fr); }
+}
+
+@media (max-width: 768px) {
+  .topics-grid { grid-template-columns: 1fr; }
+  .ncert-books-grid { grid-template-columns: repeat(2, 1fr); }
+  .quick-test-banner { flex-direction: column; text-align: center; }
+  .subject-header-content { flex-direction: column; align-items: flex-start; }
+}
